@@ -13,8 +13,8 @@ src/test/java/com/baeldung/antlr/     # JUnit テスト
 
 主要ファイル:
 - `Hello.g4`: 最小の挨拶文法
-- `Log.g4`, `Java8.g4`, `Sentinel.g4`: 応用文法
-- `HelloMain.java`: 生成 Parser を使う実行例
+- `Log.g4`, `Java8.g4`, `Sentinel.g4`, `HiveQL.g4`: 応用文法
+- `HelloMain.java`, `HiveQLMain.java`: 生成 Parser を使う実行例
 
 ## 2. ANTLR4 の設定（Maven）
 
@@ -50,6 +50,7 @@ src/test/java/com/baeldung/antlr/     # JUnit テスト
 
 # 特定テストのみ
 ./mvnw -Dtest=SentinelParserUnitTest test
+./mvnw -Dtest=HiveQLParserUnitTest test
 ```
 
 ## 4. 文法作成の最小例
@@ -82,6 +83,7 @@ System.out.println(tree.toStringTree(parser));
 
 ```bash
 ./mvnw -Dexec.mainClass=com.baeldung.antlr.hello.HelloMain exec:java
+./mvnw -Dexec.mainClass=com.baeldung.antlr.hiveql.HiveQLMain -Dexec.args="SELECT id, COUNT(*) FROM users GROUP BY id" exec:java
 ```
 
 ## 6. テストの書き方
